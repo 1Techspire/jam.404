@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nothing Here.....</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      cursor: default;
+    }
+
+    /* ── Scrollable message layer ── */
+    #message-layer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      padding: 80px 120px 100px 80px;
+      min-height: 100vh;
+    }
+
+    #message {
+      font-family: 'Crimson Pro', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      line-height: 2.1;
+      color: #ede5d5;
+      max-width: 740px;
+      width: 100%;
+      text-align: justify;
+      letter-spacing: 0.015em;
+      user-select: none;
+    }
+
+    #message .title {
+      display: block;
+      font-family: 'Special Elite', cursive;
+      font-style: normal;
+      font-size: 1.65em;
+      letter-spacing: 0.1em;
+      margin-bottom: 36px;
+      color: #f5ece0;
+      text-align: center;
+    }
+
+    #message .sig {
+      display: block;
+      margin-top: 40px;
+      text-align: right;
+      font-size: 0.9em;
+      color: #c8b890;
+      font-style: normal;
+      font-family: 'Special Elite', cursive;
+      letter-spacing: 0.14em;
+    }
+
+    /* ── Static black cover ── */
+    #darkness {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      background: #000;
+      pointer-events: none;
+    }
+
+    /* ── Dark canvas with hole ── */
+    #dark-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* ── Warm glow canvas ── */
+    #glow-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: none;
+      mix-blend-mode: screen;
+    }
+
+    /* ── Flashlight button ── */
+    #torch-btn {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      background: #131313;
+      border: 1px solid #2e2e2e;
+      border-radius: 60px;
+      padding: 16px 11px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    #torch-btn:hover {
+      border-color: #555;
+      box-shadow: 0 0 18px rgba(255,255,255,0.07);
+    }
+    #torch-btn.active {
+      border-color: #999;
+      box-shadow: 0 0 24px rgba(255,235,160,0.3), 0 0 8px rgba(255,235,160,0.5);
+    }
+
+    #torch-btn svg { width: 32px; height: 32px; }
+
+    .btn-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.5rem;
+      letter-spacing: 0.16em;
+      color: #444;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      transition: color 0.3s;
+    }
+    #torch-btn.active .btn-label { color: #bbb; }
+
+    #led {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #222;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    #torch-btn.active #led {
+      background: #ffe566;
+      box-shadow: 0 0 10px 3px rgba(255,225,80,0.8);
+    }
+
+    /* ── Hint ── */
+    #hint {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: #2a2a2a;
+      text-transform: uppercase;
+      pointer-events: none;
+      transition: opacity 0.5s;
+      white-space: nowrap;
+    }
+    body.torch-on #hint { opacity: 0; }
+  </style>
+</head>
+<body>
+
+<!-- Message -->
+<div id="message-layer">
+  <div id="message">
+    <span class="title">A Confession Left in the Dark</span>
+
+    If you are reading this, you actually dont have to read it.
+    its a corny topic but do you know why its dark?, It's because,
+    You are the one who give me his very own light to guide me through the Dark.
+    if you ask me why you?, i also dont know the answer to that question, but one thing is for sure 
+    its not only because you meet my standard it's more than that and its hard to explain.<br><br>
+
+    There is always something left to know.<br><br>
+
+    I like you and I can't keep on liking you.
+You reach the standards no one ever did,
+all I ever asked god for a man was on you but we can't force anything to happen,
+this is a secret confession I did it but you will never know about it,
+I'm happy you find her being your cupid is not easy
+especially if I am also the one stopping those arrows,
+releasing every arrow is a sacrifice and a pain but no one will ever be blame but me.
+You did nothing wrong what I hope is you keep reaching for those dreams
+you talked about with me and don't put too much trust to everyone as I might not be
+by your side when you feel so full and need someone to rants those heavy hearts of yours out,
+this is a confession that will stay as a secret between me, myself and I,
+you deserve a proper confession although you know this feelings already,
+but i just can't ruined something so precious to you,
+keep flying like butterfly because that's what reminds me of you,
+I hope you won't be mad if I am exiting the picture of your life,
+hiraya manawari baby.
+
+    <span class="sig">— written for the one who made me fall this hard —</span>
+  </div>
+</div>
+
+<div id="darkness"></div>
+<canvas id="dark-canvas"></canvas>
+<canvas id="glow-canvas"></canvas>
+<div id="hint">→ click the torch to reveal</div>
+
+<!-- Torch button -->
+<button id="torch-btn" title="Toggle flashlight" onclick="toggleTorch()">
+  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Body grip -->
+    <rect x="14" y="14" width="14" height="9" rx="2.5" fill="#3a3a3a"/>
+    <!-- Grip ridges -->
+    <line x1="17" y1="14" x2="17" y2="23" stroke="#222" stroke-width="0.8"/>
+    <line x1="20" y1="14" x2="20" y2="23" stroke="#222" stroke-width="0.8"/>
+    <line x1="23" y1="14" x2="23" y2="23" stroke="#222" stroke-width="0.8"/>
+    <!-- Head -->
+    <path d="M6 11 L14 13 L14 24 L6 22 Z" fill="#555"/>
+    <!-- Bezel -->
+    <rect x="5" y="11" width="3" height="15" rx="1.5" fill="#444"/>
+    <!-- Lens face -->
+    <rect x="2" y="12.5" width="4" height="12" rx="2" fill="#888" id="lens-face"/>
+    <!-- Lens glow -->
+    <rect x="2" y="12.5" width="4" height="12" rx="2" fill="#fffbe0" opacity="0" id="lens-glow"/>
+    <!-- Lens shine -->
+    <rect x="2.5" y="13.5" width="1.5" height="4" rx="0.7" fill="rgba(255,255,255,0.25)"/>
+    <!-- Switch -->
+    <rect x="20" y="12" width="4" height="3" rx="1" fill="#222" id="sw"/>
+    <circle cx="22" cy="13.5" r="0.9" fill="#333" id="sw-dot"/>
+    <!-- Beam rays -->
+    <g id="rays" opacity="0">
+      <line x1="1" y1="13" x2="-2" y2="10" stroke="#ffe8a0" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="1" y1="18.5" x2="-3" y2="18.5" stroke="#ffe8a0" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="1" y1="24" x2="-2" y2="27" stroke="#ffe8a0" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="btn-label">torch</div>
+  <div id="led"></div>
+</button>
+
+<script>
+  let torchOn = false;
+  let mouseX  = -999;
+  let mouseY  = -999;
+  let raf;
+
+  const darkDiv    = document.getElementById('darkness');
+  const darkCanvas = document.getElementById('dark-canvas');
+  const glowCanvas = document.getElementById('glow-canvas');
+  const dCtx       = darkCanvas.getContext('2d');
+  const gCtx       = glowCanvas.getContext('2d');
+  const btn        = document.getElementById('torch-btn');
+  const rays       = document.getElementById('rays');
+  const lensGlow   = document.getElementById('lens-glow');
+  const swDot      = document.getElementById('sw-dot');
+  const swRect     = document.getElementById('sw');
+
+  // Smaller, more focused beam
+  const BEAM_R = 120;
+  const FADE_R = 180;
+  const GLOW_R = 90;
+
+  function resize() {
+    darkCanvas.width  = glowCanvas.width  = window.innerWidth;
+    darkCanvas.height = glowCanvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  document.addEventListener('touchmove', e => {
+    if (!torchOn) return;
+    mouseX = e.touches[0].clientX;
+    mouseY = e.touches[0].clientY;
+    e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('touchstart', e => {
+    if (!torchOn) return;
+    mouseX = e.touches[0].clientX;
+    mouseY = e.touches[0].clientY;
+  });
+
+  function draw() {
+    if (!torchOn) return;
+
+    const x = mouseX, y = mouseY;
+    const w = darkCanvas.width, h = darkCanvas.height;
+
+    // ── Darkness with punched hole ──
+    dCtx.clearRect(0, 0, w, h);
+    dCtx.fillStyle = '#000';
+    dCtx.fillRect(0, 0, w, h);
+
+    const hole = dCtx.createRadialGradient(x, y, BEAM_R * 0.3, x, y, FADE_R);
+    hole.addColorStop(0,    'rgba(0,0,0,1)');
+    hole.addColorStop(0.5,  'rgba(0,0,0,1)');
+    hole.addColorStop(0.78, 'rgba(0,0,0,0.55)');
+    hole.addColorStop(1,    'rgba(0,0,0,0)');
+
+    dCtx.save();
+    dCtx.globalCompositeOperation = 'destination-out';
+    dCtx.fillStyle = hole;
+    dCtx.beginPath();
+    dCtx.arc(x, y, FADE_R, 0, Math.PI * 2);
+    dCtx.fill();
+    dCtx.restore();
+
+    // ── Warm glow ──
+    gCtx.clearRect(0, 0, w, h);
+
+    const haze = gCtx.createRadialGradient(x, y, BEAM_R * 0.2, x, y, FADE_R);
+    haze.addColorStop(0,   'rgba(255,240,180,0)');
+    haze.addColorStop(0.4, 'rgba(255,228,130,0.12)');
+    haze.addColorStop(0.7, 'rgba(255,200,70,0.05)');
+    haze.addColorStop(1,   'rgba(0,0,0,0)');
+    gCtx.fillStyle = haze;
+    gCtx.beginPath();
+    gCtx.arc(x, y, FADE_R, 0, Math.PI * 2);
+    gCtx.fill();
+
+    const core = gCtx.createRadialGradient(x, y, 0, x, y, GLOW_R);
+    core.addColorStop(0,    'rgba(255,255,240,0.5)');
+    core.addColorStop(0.25, 'rgba(255,250,210,0.32)');
+    core.addColorStop(0.6,  'rgba(255,235,160,0.14)');
+    core.addColorStop(1,    'rgba(255,200,80,0)');
+    gCtx.fillStyle = core;
+    gCtx.beginPath();
+    gCtx.arc(x, y, GLOW_R, 0, Math.PI * 2);
+    gCtx.fill();
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  function toggleTorch() {
+    torchOn = !torchOn;
+    btn.classList.toggle('active', torchOn);
+    document.body.classList.toggle('torch-on', torchOn);
+
+    rays.setAttribute('opacity',     torchOn ? '1' : '0');
+    lensGlow.setAttribute('opacity', torchOn ? '1' : '0');
+    swDot.setAttribute('fill',  torchOn ? '#ffe566' : '#333');
+    swRect.setAttribute('fill', torchOn ? '#1a1a1a' : '#222');
+
+    document.body.style.cursor = torchOn ? 'none' : 'default';
+
+    if (torchOn) {
+      darkDiv.style.display  = 'none';
+      darkCanvas.style.display = 'block';
+      glowCanvas.style.display = 'block';
+      if (mouseX === -999) { mouseX = window.innerWidth / 2; mouseY = window.innerHeight / 2; }
+      draw();
+    } else {
+      cancelAnimationFrame(raf);
+      darkDiv.style.display  = 'block';
+      darkCanvas.style.display = 'none';
+      glowCanvas.style.display = 'none';
+      dCtx.clearRect(0, 0, darkCanvas.width, darkCanvas.height);
+      gCtx.clearRect(0, 0, glowCanvas.width,  glowCanvas.height);
+    }
+  }
+</script>
+</body>
+</html>
